@@ -303,3 +303,6 @@
 .wave { display: flex; align-items: center; gap: 3px; height: 34px; }
 .wave i { width: 3px; border-radius: 2px; background: var(--accent); opacity: .75; }
 .processing { display: grid; gap: var(--space-2); font-size: var(--text-sm); color: var(--text-muted); }
+
+/* Aurora glow in the shell must not create horizontal scrolling */
+html, body { overflow-x: clip; }
