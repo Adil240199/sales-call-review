@@ -1,0 +1,140 @@
+/* ============================================================================
+   DESIGN TOKENS — the single source of truth for the whole interface.
+
+   Reskin a project by editing THIS file (and DESIGN.md). Every component reads
+   semantic roles (--surface, --accent, --text…), never raw colours, so one edit
+   here retints the entire app in both light and dark.
+
+   Colour is authored in OKLCH: perceptually uniform, so changing the accent is
+   usually just changing ONE hue angle below. Keep the system restrained — one
+   accent hue, hairline borders, a tight type scale.
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- Accent hue --------------------------------------------------------
+     The whole brand pivots on this angle. Swap 165 (emerald) for your hue
+     (e.g. 28 brick, 150 green, 240 blue) and the accent retints everywhere. */
+  --h-accent: 165;
+
+  /* ---- Surfaces & text (LIGHT) ------------------------------------------ */
+  --bg:              oklch(98.5% 0.003 var(--h-accent));
+  --bg-elevated:     oklch(100% 0 0);
+  --surface:         oklch(100% 0 0);
+  --surface-2:       oklch(97% 0.004 var(--h-accent));
+  --surface-3:       oklch(94.5% 0.006 var(--h-accent));
+  --hairline:        oklch(91% 0.005 var(--h-accent));
+  --hairline-strong: oklch(85.5% 0.008 var(--h-accent));
+
+  --text:            oklch(24% 0.012 var(--h-accent));
+  --text-muted:      oklch(46% 0.013 var(--h-accent));
+  --text-subtle:     oklch(58% 0.011 var(--h-accent));
+  --text-on-accent:  oklch(99% 0.003 var(--h-accent));
+
+  /* ---- Accent ----------------------------------------------------------- */
+  --accent:          oklch(54% 0.17 var(--h-accent));
+  --accent-hover:    oklch(48% 0.17 var(--h-accent));
+  --accent-soft:     oklch(95% 0.03 var(--h-accent));
+  --accent-ring:     oklch(54% 0.17 var(--h-accent) / 0.4);
+
+  /* ---- Status (reserved — always pair with an icon or text, never colour
+     alone). Hues are fixed, independent of --h-accent. -------------------- */
+  --success:         oklch(56% 0.13 150);
+  --success-soft:    oklch(95% 0.04 150);
+  --warning:         oklch(70% 0.14 75);
+  --warning-soft:    oklch(96% 0.06 80);
+  --danger:          oklch(55% 0.19 25);
+  --danger-soft:     oklch(95% 0.04 25);
+
+  /* ---- Chart roles (see DESIGN.md → Data visualisation) ----------------- */
+  --chart-surface:   var(--surface);
+  --chart-grid:      oklch(93% 0.004 var(--h-accent));
+  --chart-axis:      oklch(84% 0.006 var(--h-accent));
+  --chart-series:    var(--accent);
+
+  /* ---- Elevation (soft, restrained — depth comes from hairlines first) -- */
+  --shadow-sm: 0 1px 2px oklch(25% 0.02 var(--h-accent) / 0.06),
+               0 1px 1px oklch(25% 0.02 var(--h-accent) / 0.04);
+  --shadow-md: 0 4px 12px oklch(25% 0.02 var(--h-accent) / 0.07),
+               0 2px 4px oklch(25% 0.02 var(--h-accent) / 0.05);
+  --shadow-lg: 0 18px 44px oklch(25% 0.03 var(--h-accent) / 0.12),
+               0 6px 14px oklch(25% 0.02 var(--h-accent) / 0.08);
+
+  /* ---- Radius ----------------------------------------------------------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+
+  /* ---- Spacing (4px base) ----------------------------------------------- */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-7: 32px; --space-8: 40px;
+  --space-9: 48px; --space-10: 64px; --space-12: 96px;
+
+  /* ---- Typography ------------------------------------------------------- */
+  --font-sans: "Inter var", "Inter", ui-sans-serif, system-ui, -apple-system,
+               BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code",
+               Menlo, Consolas, monospace;
+
+  --text-xs: 0.75rem;   --text-sm: 0.8125rem; --text-base: 0.875rem;
+  --text-md: 1rem;      --text-lg: 1.125rem;  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;  --text-3xl: 2.25rem;  --text-4xl: 3rem;
+
+  --leading-tight: 1.15; --leading-snug: 1.3; --leading-normal: 1.55;
+  --tracking-tight: -0.02em; --tracking-tighter: -0.035em; --tracking-wide: 0.08em;
+
+  /* ---- Motion (short, purposeful; see DESIGN.md → Motion) --------------- */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-1: 120ms; --dur-2: 180ms; --dur-3: 260ms; --dur-4: 440ms;
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --sidebar-w: 256px;
+  --topbar-h: 60px;
+  --content-max: 1200px;
+
+  /* ---- Z-index scale ---------------------------------------------------- */
+  --z-sticky: 10; --z-nav: 20; --z-backdrop: 30; --z-modal: 40; --z-toast: 50;
+}
+
+/* ---- DARK — re-stepped for a dark surface, not an automatic inversion ---- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg:              oklch(16.5% 0.012 var(--h-accent));
+  --bg-elevated:     oklch(20% 0.014 var(--h-accent));
+  --surface:         oklch(20.5% 0.015 var(--h-accent));
+  --surface-2:       oklch(24% 0.016 var(--h-accent));
+  --surface-3:       oklch(27.5% 0.018 var(--h-accent));
+  --hairline:        oklch(29% 0.016 var(--h-accent));
+  --hairline-strong: oklch(37% 0.02 var(--h-accent));
+
+  --text:            oklch(95% 0.01 var(--h-accent));
+  --text-muted:      oklch(73% 0.014 var(--h-accent));
+  --text-subtle:     oklch(58% 0.014 var(--h-accent));
+  --text-on-accent:  oklch(99% 0.003 var(--h-accent));
+
+  --accent:          oklch(72% 0.15 var(--h-accent));
+  --accent-hover:    oklch(78% 0.15 var(--h-accent));
+  --accent-soft:     oklch(30% 0.06 var(--h-accent));
+  --accent-ring:     oklch(72% 0.15 var(--h-accent) / 0.45);
+
+  --success:         oklch(72% 0.15 150);
+  --success-soft:    oklch(30% 0.06 150);
+  --warning:         oklch(80% 0.15 80);
+  --warning-soft:    oklch(32% 0.07 80);
+  --danger:          oklch(68% 0.17 25);
+  --danger-soft:     oklch(31% 0.08 25);
+
+  --chart-surface:   var(--surface);
+  --chart-grid:      oklch(28% 0.016 var(--h-accent));
+  --chart-axis:      oklch(38% 0.018 var(--h-accent));
+
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.3);
+  --shadow-md: 0 4px 12px oklch(0% 0 0 / 0.38), 0 2px 4px oklch(0% 0 0 / 0.3);
+  --shadow-lg: 0 18px 44px oklch(0% 0 0 / 0.5), 0 6px 14px oklch(0% 0 0 / 0.4);
+}

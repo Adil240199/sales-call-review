@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <script>(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101613" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Разбор звонков отдела продаж: расшифровка, сверка со скриптом, причины отказов и вечерний отчёт руководителю. Демо.">
+  <title>Разбор звонков — вечерний отчёт отдела продаж</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/tech.css">
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">К содержимому</a>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m4 6 1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 11 18-8-8 18-2.5-7.5z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Боковая панель">
+      <span class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-wave"></use></svg></span>Разбор звонков</span>
+      <nav class="nav" aria-label="Разделы">
+        <span class="nav-label">Отдел продаж</span>
+        <button class="nav-item" type="button" data-view="report" data-title="Вечерний отчёт" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-report"></use></svg> Вечерний отчёт</button>
+        <button class="nav-item" type="button" data-view="calls" data-title="Звонки"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Звонки <span class="nav-count" data-calls-count>6</span></button>
+        <button class="nav-item" type="button" data-view="script" data-title="Скрипт"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg> Скрипт</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="card" style="padding:var(--space-4)">
+        <div class="eyebrow" style="margin-bottom:var(--space-2)">Демо</div>
+        <p class="muted" style="font-size:var(--text-xs)">Отдел продаж недвижимости, 3 менеджера. Все звонки и цифры вымышлены — это показ сценария, а не реальные данные.</p>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" type="button" aria-label="Меню" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+        <div class="breadcrumb"><span>Разбор звонков</span><span aria-hidden="true">/</span><strong data-breadcrumb>Вечерний отчёт</strong></div>
+        <div class="topbar-right">
+          <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false"><svg class="icon" aria-hidden="true" data-theme-icon><use href="#i-moon"></use></svg></button>
+          <button class="btn btn-primary btn-sm" type="button" data-send-report><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg> Отправить отчёт</button>
+        </div>
+      </header>
+      <main class="content" id="content">
+        <section data-page="report">
+          <div class="view-head" data-reveal>
+            <span class="eyebrow">Сегодня · 18:00 · отчёт руководителю</span>
+            <h1>Где сегодня потеряли сделки</h1>
+            <p class="sub">Каждый звонок расшифрован и сверен со скриптом. Ниже — короткий итог дня: причины отказов, слабые этапы и кто как отработал.</p>
+          </div>
+          <div class="grid grid-stats" style="margin-bottom:var(--space-5)">
+            <div class="card stat" data-reveal style="--i:0"><span class="stat-label">Звонков разобрано</span><span class="stat-value" data-stat="total">6</span><span class="stat-foot"><span class="muted">все записи дня, не выборка</span></span></div>
+            <div class="card stat" data-reveal style="--i:1"><span class="stat-label">Следующий шаг</span><span class="stat-value" data-stat="next">2</span><span class="stat-foot"><span class="muted">встреча или повторный звонок</span></span></div>
+            <div class="card stat" data-reveal style="--i:2"><span class="stat-label">Отказы</span><span class="stat-value" data-stat="lost">4</span><span class="stat-foot"><span class="muted">причина указана по каждому</span></span></div>
+            <div class="card stat" data-reveal style="--i:3"><span class="stat-label">Скрипт в среднем</span><span class="stat-value" data-stat="avg">—</span><span class="stat-foot"><span class="muted">выполненных этапов</span></span></div>
+          </div>
+          <div class="grid grid-2">
+            <div class="card" data-reveal>
+              <div class="card-head"><div><div class="card-title">Причины отказов сегодня</div><div class="card-sub">По расшифровкам, а не по словам менеджеров</div></div></div>
+              <div class="stack" data-reasons></div>
+              <hr class="divider">
+              <p class="muted" style="font-size:var(--text-sm)" data-report-insight></p>
+            </div>
+            <div class="card" data-reveal style="--i:1">
+              <div class="card-head"><div><div class="card-title">Менеджеры</div><div class="card-sub">Звонки, средний балл скрипта, следующий шаг</div></div></div>
+              <div class="table-wrap" style="border:0">
+                <table class="table">
+                  <thead><tr><th>Менеджер</th><th class="num">Звонков</th><th class="num">Скрипт</th><th class="num">Шаг</th></tr></thead>
+                  <tbody data-managers></tbody>
+                </table>
+              </div>
+              <hr class="divider">
+              <div class="control-row">
+                <button class="btn btn-secondary btn-sm" type="button" data-copy-report><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> Скопировать отчёт</button>
+                <button class="btn btn-ghost btn-sm" type="button" data-view="calls" data-title="Звонки">Смотреть звонки <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section data-page="calls" hidden>
+          <div class="view-head" data-reveal>
+            <span class="eyebrow">Расшифровка · сверка со скриптом</span>
+            <h1>Звонки дня</h1>
+            <p class="sub">Откройте звонок: расшифровка с отмеченными местами, оценка этапов скрипта и причина исхода.</p>
+          </div>
+          <div class="control-row" style="margin-bottom:var(--space-4)">
+            <div class="tabs" role="tablist" aria-label="Исход звонка">
+              <button class="tab" role="tab" aria-selected="true" data-filter="all">Все</button>
+              <button class="tab" role="tab" aria-selected="false" data-filter="lost">Отказы</button>
+              <button class="tab" role="tab" aria-selected="false" data-filter="next">Следующий шаг</button>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" data-analyze><svg class="icon" aria-hidden="true"><use href="#i-wave"></use></svg> Разобрать новый звонок</button>
+          </div>
+          <div class="split">
+            <div class="call-list" data-call-list role="listbox" aria-label="Список звонков"></div>
+            <div class="card" data-call-detail aria-live="polite"></div>
+          </div>
+        </section>
+        <section data-page="script" hidden>
+          <div class="view-head" data-reveal>
+            <span class="eyebrow">Чек-лист, по которому сверяется каждый звонок</span>
+            <h1>Скрипт продаж</h1>
+            <p class="sub">Пять обязательных этапов. Отключите этап — и оценки звонков пересчитаются без него. Так руководитель настраивает проверку под свой отдел.</p>
+          </div>
+          <div class="grid grid-2">
+            <div class="card" data-reveal>
+              <div class="card-head"><div><div class="card-title">Обязательные этапы</div><div class="card-sub">Включённые этапы участвуют в оценке</div></div></div>
+              <div class="stack" data-script-steps></div>
+            </div>
+            <div class="card" data-reveal style="--i:1">
+              <div class="card-head"><div><div class="card-title">Как считается оценка</div></div></div>
+              <div class="stack muted" style="font-size:var(--text-sm)">
+                <p>По каждому звонку система ищет в расшифровке признаки этапа и показывает цитату-доказательство. Этап без доказательства считается пропущенным.</p>
+                <p>Причина отказа определяется по словам клиента и контексту: цена, «подумаю», уже купил у конкурента, нецелевой запрос и так далее.</p>
+                <p>Вечером оценки собираются в отчёт: топ причин отказов, слабые этапы команды и сравнение менеджеров.</p>
+              </div>
+              <hr class="divider">
+              <button class="btn btn-primary btn-sm" type="button" data-view="report" data-title="Вечерний отчёт">Посмотреть вечерний отчёт <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="backdrop" aria-hidden="true"></div>
+  <div class="toast" role="status" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span data-toast-msg></span></div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* ============================================================================
+   TECH PACKAGING — the "near-future operator console" layer.
+
+   Additive and token-only: it reads existing roles (--accent, --hairline,
+   --surface, --font-mono…) and never hard-codes colour, so it themes in light
+   and dark and drops into any demo built on this system unchanged. Load it LAST,
+   after layout.css. The look: precise, instrument-panel, lightly robotic —
+   restraint kept, contrast held to AA, all motion off under reduced-motion.
+   ============================================================================ */
+
+:root {
+  --tech-grid:  color-mix(in oklch, var(--hairline) 70%, transparent);
+  --tech-tick:  color-mix(in oklch, var(--accent) 55%, transparent);
+  --tech-glow:  oklch(70% 0.17 var(--h-accent) / 0.35);
+  --tech-cell:  34px;
+}
+
+/* ---- Fine technical grid behind the working area ------------------------
+   The grid + its fade live on a decorative ::after BEHIND the content, never on
+   .app-main itself: a mask on a content element would fade the whole UI. The
+   shell already lifts .content to z-index 1, so z-index 0 here stays behind it. */
+.app-main { position: relative; }
+.app-main::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    repeating-linear-gradient(to right, var(--tech-grid) 0 1px, transparent 1px var(--tech-cell)),
+    repeating-linear-gradient(to bottom, var(--tech-grid) 0 1px, transparent 1px var(--tech-cell));
+  background-position: calc(var(--tech-cell) * -0.5) calc(var(--tech-cell) * -0.5);
+  -webkit-mask-image: radial-gradient(130% 90% at 72% 0%, #000 42%, transparent 100%);
+          mask-image: radial-gradient(130% 90% at 72% 0%, #000 42%, transparent 100%);
+}
+
+/* ---- Machine labels: mono, uppercase, with a leading accent tick -------- */
+.eyebrow, .nav-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); }
+/* Add the tick only where the page doesn't already draw its own eyebrow mark. */
+.eyebrow:not(:has(.eyebrow-mark))::before {
+  content: ""; width: 14px; height: 1px; background: var(--tech-tick);
+  box-shadow: 4px 0 0 var(--tech-tick);
+}
+
+/* ---- Status readouts: square the pill, add a status edge ---------------- */
+.badge {
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  font-weight: 650;
+  padding-left: calc(var(--space-3) - 1px);
+  border-left: 2px solid transparent;
+}
+.badge-accent  { border-left-color: var(--accent); }
+.badge-success { border-left-color: var(--success); }
+.badge-warning { border-left-color: var(--warning); }
+.badge-danger  { border-left-color: var(--danger); }
+
+/* ---- HUD corner brackets on launcher cards ------------------------------ */
+.project { position: relative; }
+.project::before, .project::after {
+  content: ""; position: absolute; width: 12px; height: 12px;
+  border: 1px solid var(--tech-tick); pointer-events: none;
+  opacity: 0; transition: opacity var(--dur-2) var(--ease-out);
+}
+.project::before { top: 9px; left: 9px; border-right: 0; border-bottom: 0; }
+.project::after  { bottom: 9px; right: 9px; border-left: 0; border-top: 0; }
+.project:hover::before, .project:hover::after,
+.project:focus-within::before, .project:focus-within::after { opacity: 1; }
+
+/* ---- Instrument readouts for numbers ------------------------------------ */
+.stat-value, .nav-count { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.stat-label { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; font-size: var(--text-xs); }
+
+/* ---- Primary action + live dot get a controlled accent glow ------------- */
+.btn-primary { box-shadow: var(--shadow-sm), 0 0 0 0 var(--tech-glow); }
+.btn-primary:hover { box-shadow: var(--shadow-md), 0 6px 22px -6px var(--tech-glow); }
+
+.dot-live::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  border: 1px solid var(--accent); opacity: 0;
+}
+
+/* ---- Topbar: a thin instrument hairline + mono breadcrumb --------------- */
+.topbar { position: sticky; }
+.topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tech-tick) 30%, var(--tech-tick) 70%, transparent);
+  opacity: 0.6;
+}
+.breadcrumb { font-family: var(--font-mono); letter-spacing: 0.02em; }
+
+/* ---- Brand mark: scanline detail ---------------------------------------- */
+.brand-mark { position: relative; overflow: hidden; }
+.brand-mark::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, oklch(0% 0 0 / 0.14) 3px 4px);
+  pointer-events: none;
+}
+
+/* ---- Motion: the live-dot ring breathes (off under reduced-motion) ------ */
+@media (prefers-reduced-motion: no-preference) {
+  .dot-live::after { animation: tech-ring 2.4s var(--ease-out) infinite; }
+  @keyframes tech-ring {
+    0%   { opacity: 0.55; transform: scale(0.7); }
+    70%  { opacity: 0;    transform: scale(1.7); }
+    100% { opacity: 0;    transform: scale(1.7); }
+  }
+}
