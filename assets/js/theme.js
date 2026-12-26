@@ -14,7 +14,7 @@
     document.documentElement.dataset.theme = theme;
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(theme === "dark"));
-      var label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+      var label = window.I18N ? window.I18N.t(theme === "dark" ? "themeLight" : "themeDark") : (theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
       btn.setAttribute("aria-label", label);
       btn.setAttribute("title", label);
       var use = btn.querySelector("[data-theme-icon] use, use[data-theme-icon]");
@@ -51,4 +51,5 @@
   mql.addEventListener("change", function () { if (!stored()) apply(resolved()); });
 
   apply(resolved());
+  if (window.I18N) window.I18N.onChange(function () { apply(document.documentElement.dataset.theme); });
 })();

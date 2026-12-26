@@ -44,7 +44,7 @@
     if (!next) return;
     activateNav(view);
     var crumb = $("[data-breadcrumb]");
-    if (crumb) crumb.textContent = item.getAttribute("data-title") || item.textContent.trim();
+    if (crumb) crumb.textContent = (window.I18N && item.getAttribute("data-title-key")) ? window.I18N.t(item.getAttribute("data-title-key")) : item.textContent.trim();
     setSidebar(false);
     if (next === current) return;
 
@@ -114,8 +114,8 @@
     var c = e.target.closest("[data-copy]");
     if (!c) return;
     var text = c.getAttribute("data-copy");
-    var ok = function () { window.toast(c.getAttribute("data-toast") || "Скопировано"); };
-    var fail = function () { window.toast("Скопируйте вручную: " + text); };
+    var ok = function () { window.toast(c.getAttribute("data-toast") || (window.I18N ? window.I18N.t("copied") : "Copied")); };
+    var fail = function () { window.toast((window.I18N ? window.I18N.t("copyManual") : "Copy manually: ") + text); };
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail);
       else fail();
